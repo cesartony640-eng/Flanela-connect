@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flanela Connect</title>
+  <meta name="theme-color" content="#101114">
+  <meta name="description" content="Salas de voz, chat e compartilhamento de tela com seus amigos.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">F</div><div><strong>FLANELA</strong><span>CONNECT</span></div></div>
+      <div class="side-label">SEU ESPAÇO</div>
+      <div class="room-pill"><span class="live-dot"></span><span id="side-room">Sala geral</span></div>
+      <div class="side-label people-label">PESSOAS NA SALA <span id="member-count">0</span></div>
+      <div id="user-list" class="user-list"><div class="muted">Entre para ver seus amigos.</div></div>
+      <div class="sidebar-bottom"><div class="avatar small">F</div><div class="user-info"><strong id="side-name">Você</strong><span>Conecte-se com a galera</span></div><span class="status-dot"></span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div><div class="eyebrow">SALA DE VOZ</div><h1 id="room-title">Flanela Lounge</h1></div><div class="top-actions"><span class="secure"><span class="live-dot"></span> Sala privada</span><button id="copy-invite" class="secondary" disabled>⛓ Copiar convite</button></div></header>
+      <section id="welcome" class="welcome-card">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="welcome-content"><div class="tag">● SEU CANTO, SUA GALERA</div><h2>Junta a tropa.<br><span>Compartilha tudo.</span></h2><p>Crie uma sala, entre na call e compartilhe sua tela com seus amigos.</p>
+          <form id="join-form" class="join-form"><label>Seu nome<input id="name-input" maxlength="24" placeholder="Como te chamam?" required></label><label>Nome da sala<input id="room-input" maxlength="32" value="sala-geral" placeholder="ex: resenha" required></label><button class="primary" type="submit">Entrar na sala <span>↗</span></button></form>
+        </div>
+      </section>
+      <section id="call-area" class="call-area hidden">
+        <div class="call-heading"><div><h2>Na resenha <span class="live-badge">AO VIVO</span></h2><p>Áudio conectado • compartilhe sua tela quando quiser</p></div><div class="call-count" id="call-count">0 conectados</div></div>
+        <div id="video-grid" class="video-grid"><div class="empty-tile"><div class="empty-icon">⌁</div><strong>A sala está pronta</strong><span>Seus amigos aparecem aqui quando entrarem.</span></div></div>
+        <div class="controls"><button id="mic-btn" class="control" title="Microfone"><span>🎙</span><small>Microfone</small></button><button id="screen-btn" class="control share" title="Compartilhar tela"><span>▣</span><small>Compartilhar</small></button><button id="leave-btn" class="control danger" title="Sair"><span>☎</span><small>Sair da sala</small></button></div>
+      </section>
+      <footer class="footer"><span>FLANELA CONNECT <b>•</b> feito pra resenha</span><span id="connection-status">Desconectado</span></footer>
+    </main>
+
+    <aside class="chat-panel"><div class="chat-header"><div><strong>Chat da sala</strong><span>Conversa em tempo real</span></div><div class="chat-icon">✳</div></div><div id="chat-messages" class="chat-messages"><div class="chat-empty"><div>✦</div><strong>Comece a conversa</strong><span>As mensagens da sala aparecem aqui.</span></div></div><form id="chat-form" class="chat-form"><input id="chat-input" placeholder="Manda uma mensagem..." maxlength="800" disabled><button type="submit" id="send-btn" disabled>➤</button></form><div class="chat-foot">Respeita a tropa ✦</div></aside>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="/socket.io/socket.io.js"></script><script src="app.js"></script>
+  <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(console.error));</script>
+</body>
+</html>

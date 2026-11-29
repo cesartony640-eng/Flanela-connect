@@ -1,0 +1,9 @@
+{
+  "name": "flanela-connect",
+  "version": "1.0.0",
+  "description": "Salas privadas com chat, voz e compartilhamento de tela via WebRTC",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node server.js" },
+  "dependencies": { "express": "^4.21.2", "socket.io": "^4.8.1" },
+  "engines": { "node": ">=18" }
+}
