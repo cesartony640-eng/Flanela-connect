@@ -257,7 +257,7 @@ if (profileInput) {
       return;
     }
 
-    if (file.size > 500 * 1024) {
+    if (file.size > 4 * 1024 * 1024) {
       toast('A imagem precisa ter no máximo 500 KB.');
       profileInput.value = '';
       return;
