@@ -247,6 +247,17 @@ firebase.initializeApp(firebaseConfig);
 
 const auth = firebase.auth();
 const provider = new firebase.auth.GoogleAuthProvider();
+  // RECUPERAR LOGIN AO RECARREGAR A PÁGINA
+auth.onAuthStateChanged((user) => {
+  const button = document.getElementById('google-login');
+
+  if (user) {
+    button.textContent = 'Conectado: ' + user.displayName;
+    console.log('Sessão restaurada:', user.uid);
+  } else {
+    button.textContent = '🌐 Entrar com Google';
+  }
+});
 
 document.getElementById('google-login').addEventListener('click', async () => {
   const button = document.getElementById('google-login');
