@@ -227,4 +227,45 @@
   </button>
 </div>
 </body>
+  
+
+<!-- FIREBASE SDK -->
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyBA93nL_wQtrU4hPBL31fCytxZmw0mhF0Y",
+  authDomain: "flanela-connect.firebaseapp.com",
+  projectId: "flanela-connect",
+  storageBucket: "flanela-connect.firebasestorage.app",
+  messagingSenderId: "1052002502037",
+  appId: "1:1052002502037:web:8ae08b4530785e44eee29c"
+};
+
+firebase.initializeApp(firebaseConfig);
+
+const auth = firebase.auth();
+const provider = new firebase.auth.GoogleAuthProvider();
+
+document.getElementById('google-login').addEventListener('click', async () => {
+  const button = document.getElementById('google-login');
+  button.disabled = true;
+  button.textContent = 'Conectando...';
+
+  try {
+    const result = await auth.signInWithPopup(provider);
+    const user = result.user;
+    button.textContent = 'Conectado: ' + user.displayName;
+    console.log('Usuário conectado:', user.uid);
+  } catch (error) {
+    console.error(error);
+    alert('Erro ao entrar com Google: ' + error.message);
+    button.textContent = '🌐 Entrar com Google';
+  } finally {
+    button.disabled = false;
+  }
+});
+</script>
+</body>
 </html>
