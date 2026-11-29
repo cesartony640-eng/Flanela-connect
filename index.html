@@ -226,6 +226,22 @@
     🌐 Entrar com Google
   </button>
 </div>
+  <div id="user-profile" style="
+  display:none;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  margin:15px;
+  color:white;
+">
+  <img id="user-photo" src="" style="
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+  ">
+  <span id="user-name"></span>
+  </div>
 </body>
   
 
@@ -248,14 +264,26 @@ firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth();
 const provider = new firebase.auth.GoogleAuthProvider();
   // RECUPERAR LOGIN AO RECARREGAR A PÁGINA
+// RECUPERAR LOGIN E MOSTRAR PERFIL
 auth.onAuthStateChanged((user) => {
   const button = document.getElementById('google-login');
+  const profile = document.getElementById('user-profile');
+  const photo = document.getElementById('user-photo');
+  const name = document.getElementById('user-name');
 
   if (user) {
-    button.textContent = 'Conectado: ' + user.displayName;
-    console.log('Sessão restaurada:', user.uid);
+    button.textContent = 'Conta conectada';
+
+    profile.style.display = 'flex';
+    photo.src = user.photoURL || '';
+    name.textContent = user.displayName || 'Usuário';
+
+    console.log('Usuário conectado:', user.uid);
   } else {
     button.textContent = '🌐 Entrar com Google';
+    profile.style.display = 'none';
+    photo.src = '';
+    name.textContent = '';
   }
 });
 
