@@ -8,7 +8,7 @@ const app = express();
 const server = http.createServer(app);
 
 const io = new Server(server, {
-  maxHttpBufferSize: 1.5e6
+  maxHttpBufferSize: 6e6
 });
 
 const PORT = process.env.PORT || 3000;
